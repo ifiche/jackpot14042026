@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>AI Betting · irrational human factor · 11.04.2026</title>
+  <!-- Font & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0e14;
+      font-family: 'Inter', sans-serif;
+      padding: 24px 20px;
+      color: #eef2fb;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    /* header — exact vercel.app style */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      background: #1e8aff;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 20px;
+      color: white;
+      box-shadow: 0 8px 16px -4px rgba(30, 138, 255, 0.3);
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 24px;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #ffffff 0%, #bdd3ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .badge-beta {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px 10px;
+      border-radius: 40px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #a5b9d9;
+      border: 0.5px solid rgba(255,255,255,0.05);
+      margin-left: 12px;
+    }
+
+    .date-chip {
+      background: #141a26;
+      padding: 8px 18px;
+      border-radius: 40px;
+      font-size: 15px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border: 0.5px solid #2a3242;
+      color: #b7c7e8;
+    }
+
+    .date-chip i {
+      color: #1e8aff;
+      font-size: 14px;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 28px;
+      margin: 24px 0 28px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-value {
+      font-weight: 700;
+      font-size: 22px;
+      color: white;
+    }
+
+    .stat-label {
+      color: #8b9ec2;
+      font-size: 14px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .tagline {
+      color: #9aafd1;
+      font-size: 15px;
+      border-left: 2px solid #2a3a58;
+      padding-left: 18px;
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tagline i {
+      color: #fbbf24;
+    }
+
+    /* filter tabs — vercel style */
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid #1e2a3d;
+      padding-bottom: 8px;
+    }
+
+    .filter-btn {
+      background: transparent;
+      border: none;
+      color: #8699bb;
+      font-weight: 600;
+      font-size: 15px;
+      padding: 8px 18px;
+      border-radius: 30px;
+      cursor: default;
+      transition: 0.15s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .filter-btn.active {
+      background: #1e8aff;
+      color: white;
+      box-shadow: 0 4px 12px rgba(30,138,255,0.25);
+    }
+
+    .filter-btn i {
+      margin-right: 6px;
+      font-size: 13px;
+    }
+
+    /* match grid */
+    .matches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .match-card {
+      background: #121826;
+      border-radius: 22px;
+      padding: 20px 18px;
+      border: 0.5px solid #27324a;
+      backdrop-filter: blur(4px);
+      transition: transform 0.15s, border-color 0.2s;
+      box-shadow: 0 20px 30px -10px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .match-card:hover {
+      border-color: #3e5a85;
+      background: #151e2c;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .league {
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #7c93bb;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .league i {
+      font-size: 12px;
+      opacity: 0.7;
+    }
+
+    .confidence-badge {
+      background: #1e2a42;
+      padding: 4px 10px;
+      border-radius: 40px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #b7d0ff;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      border: 0.5px solid #334十五;
+    }
+
+    .teams {
+      margin: 6px 0 16px;
+    }
+
+    .team-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed #1f2a3c;
+    }
+
+    .team-row:last-child {
+      border-bottom: none;
+    }
+
+    .team-name {
+      font-weight: 600;
+      font-size: 17px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .team-name i {
+      color: #3a5e9c;
+      font-size: 14px;
+      width: 18px;
+      text-align: center;
+    }
+
+    .prediction-tag {
+      font-weight: 700;
+      font-size: 15px;
+      padding: 4px 12px;
+      border-radius: 40px;
+      background: #1f2b40;
+      color: #c6d9ff;
+    }
+
+    .outcome-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 16px 0 14px;
+      background: #0e1421;
+      padding: 10px 14px;
+      border-radius: 40px;
+    }
+
+    .outcome-label {
+      font-weight: 600;
+      color: #a7bde0;
+      font-size: 14px;
+    }
+
+    .outcome-value {
+      font-weight: 800;
+      font-size: 18px;
+      background: linear-gradient(135deg, #f0f5ff, #c3d6ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.01em;
+    }
+
+    .human-factor {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #859ec7;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-top: 0.5px solid #25324a;
+      padding-top: 14px;
+    }
+
+    .human-factor i {
+      color: #f59e0b;
+      font-size: 12px;
+    }
+
+    .tooltip-hover {
+      border-bottom: 1px dashed #5f7aa8;
+      cursor: help;
+    }
+
+    /* odds row */
+    .odds-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 8px;
+      color: #7c93bb;
+      font-size: 13px;
+    }
+
+    .footer-note {
+      margin-top: 40px;
+      text-align: center;
+      color: #5c7299;
+      font-size: 13px;
+      border-top: 0.5px solid #1e2b41;
+      padding-top: 28px;
+    }
+
+    .footer-note i {
+      margin: 0 4px;
+    }
+
+    .irrational-tip {
+      background: #1b2333;
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin: 24px 0 8px;
+      border-left: 4px solid #fbbf24;
+      color: #ccdfff;
+      font-size: 14px;
+    }
+
+    /* responsiveness */
+    @media (max-width: 600px) {
+      body { padding: 16px 12px; }
+      .logo-text { font-size: 20px; }
+      .header { flex-direction: column; align-items: start; gap: 12px; }
+      .tagline { margin-left: 0; border-left: none; padding-left: 0; }
+      .matches-grid { grid-template-columns: 1fr; }
+    }
+
+    /* tooltip simulation — we use title attribute for native, but custom class */
+    [data-tip] {
+      position: relative;
+      cursor: help;
+      border-bottom: 1px dotted #3f6290;
+    }
+    [data-tip]:hover:after {
+      content: attr(data-tip);
+      position: absolute;
+      background: #1f2e4a;
+      color: #eaf0ff;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 24px;
+      white-space: nowrap;
+      bottom: 150%;
+      left: 0;
+      z-index: 100;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+      border: 0.5px solid #3c598b;
+      font-weight: 400;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header exactly like aibetting11042026.vercel.app -->
+  <div class="header">
+    <div style="display: flex; align-items: center;">
+      <div class="logo-area">
+        <div class="logo-icon">AI</div>
+        <span class="logo-text">betting</span>
+        <span class="badge-beta">irrational·v2</span>
+      </div>
+    </div>
+    <div class="date-chip">
+      <i class="fas fa-calendar-alt"></i>
+      <span>11.04.2026 · 17:30 UTC</span>
+      <i class="fas fa-chevron-down" style="font-size: 10px; opacity: 0.6;"></i>
+    </div>
+  </div>
+
+  <!-- stats row -->
+  <div class="stats-row">
+    <div class="stat-item">
+      <span class="stat-value">15</span>
+      <span class="stat-label">Predictions</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-value">86<small style="font-size: 14px;">%</small></span>
+      <span class="stat-label">Conf. avg</span>
+    </div>
+    <div class="tagline">
+      <i class="fas fa-brain"></i>
+      <span>irrationality factor ·  <span style="color: #fbbf24;">human edge</span></span>
+    </div>
+  </div>
+
+  <!-- filter tabs — vercel style -->
+  <div class="filter-tabs">
+    <button class="filter-btn active"><i class="fas fa-futbol"></i> All matches</button>
+    <button class="filter-btn"><i class="fas fa-trophy"></i> Libertadores</button>
+    <button class="filter-btn"><i class="fas fa-star"></i> UCL / UEL</button>
+    <button class="filter-btn"><i class="fas fa-chart-line"></i> Value picks</button>
+  </div>
+
+  <!-- irrational banner -->
+  <div class="irrational-tip">
+    <i class="fas fa-exclamation-triangle" style="margin-right: 10px; color: #fbbf24;"></i>
+    <strong>irrational human layer active</strong> — predictions incorporate manager pressure, asset protection, travel fatigue, referee bias, and Anfield effect. Hover over <i class="far fa-comment-dots"></i> for insights.
+  </div>
+
+  <!-- MATCH GRID — exact card layout from aibetting11042026.vercel.app -->
+  <div class="matches-grid">
+
+    <!-- 1. Cerro Porteño vs Junior -->
+    <div class="match-card">
+      <div class="card-header">
+        <span class="league"><i class="fas fa-globe-americas"></i> CONMEBOL Libertadores</span>
+        <span class="confidence-badge"><i class="fas fa-shield-alt"></i> 72%</span>
+      </div>
+      <div class="teams">
+        <div class="team-row"><span class="team-name"><i class="fas fa-home"></i> Cerro Porteño</span> <span class="prediction-tag">HOME</span></div>
+        <div class="team-row"><span class="team-name"><i class="fas fa-plane"></i> Junior</span> <span class="prediction-tag">AWAY</span></div>
+      </div>
+      <div class="outcome-row">
+        <span class="outcome-label">Prediction</span>
+        <span class="outcome-value">Cerro Porteño WIN</span>
+      </div>
+      <div class="human-factor" data-tip="5,400km travel for Junior. Hostile crowd & desperation after group loss. Human factor: fatigue + fear.">
+        <i class="fas fa-user-astronaut"></i> <span class="tooltip-hover">irrational edge: travel + pressure</span> <i class="far fa-comment-dots" style="margin-left: auto;"></i>
+      </div>
+      <div class="odds-row"><span>1X2: 2.10 · 3.20 · 3.60</span> <span>O/U 2.5</span></div>
+    </div>
+
+    <!-- 2. Libertad vs Rosario Central -->
+    <div class="match-card">
+      <div class="card-header">
+        <span class="league"><i class="fas fa-globe-americas"></i> CONMEBOL Libertadores</span>
+        <span class="confidence-badge"><i class="fas fa-shield-alt"></i> 74%</span>
+      </div>
+      <div class="teams">
+        <div class="team-row"><span class="team-name"><i class="fas fa-home"></i> Libertad</span> <span class="prediction-tag">HOME</span></div>
+        <div class="team-row"><span class="team-name"><i class="fas fa-futbol"></i> Rosario Central</span> <span class="prediction-tag">AWAY</span></div>
+      </div>
+      <div class="outcome-row">
+        <span class="outcome-label">Prediction</span>
+        <span class="outcome-value">Libertad WIN</span>
+      </div>
+      <div class="human-factor" data-tip="Pachi Carrizo faces his boyhood club – emotional conflict. Central’s long trip adds fatigue.">
+        <i class="fas fa-heart-broken"></i> <span class="tooltip-hover">Pachi’s strange feelings</span> <i class="far fa-comment-dots" style="margin-left: auto;"></i>
+      </div>
+      <div class="odds-row"><span>1X2: 1.85 · 3.30 · 4.20</span> <span>U 2.5</span></div>
+    </div>
+
+    <!-- 3. Universitario vs Coquimbo -->
+    <div class="match-card">
+      <div class="card-header">
+        <span class="league"><i class="fas fa-globe-americas"></i> CONMEBOL Libertadores</span>
+        <span class="confidence-badge"><i class="fas fa-shield-alt"></i> 68%</span>
+      </div>
+      <div class="teams">
+        <div class="team-row"><span class="team-name"><i class="fas fa-home"></i> Universitario</span> <span class="prediction-tag">HOME</span></div>
+        <div class="team-row"><span class="team-name"><i class="fas fa-flag"></i> Coquimbo U.</span> <span class="prediction-tag">AWAY</span></div>
+      </div>
+      <div class="outcome-row">
+        <span class="outcome-label">Prediction</span>
+        <span class="outcome-value">Universitario WIN</span>
+      </div>
+      <div class="human-factor" data-tip="Alzugaray rested – domestic priority. But 7-game home streak & altitude give edge.">
+        <i class="fas fa-bed"></i> <span class="tooltip-hover">star rested · asset mgmt</span> <i class="far fa-comment-dots" style="margin-left: auto;"></i>
+      </div>
+      <div class="odds-row"><span>1X2: 1.60 · 3.50 · 5.20</span> <span>O 2.5</span></div>
+    </div>
+
+    <!-- 4. Palestino vs Montevideo City Torque -->
+    <div class="match-card">
+      <div class="card-header">
+        <span class="league"><i class="fas fa-globe-americas"></i> CONMEBOL Sudamericana</span>
+        <span class="confidence-badge"><i class="fas fa-shield-alt"></i> 61%</span>
+      </div>
+      <div class="teams">
+        <div class="team-row"><span class="team-name"><i class="fas fa-home"></i> Palestino</span> <span class="prediction-tag">DRAW</span></div>
+        <div class="team-row"><span class="team-name"><i class="fas fa-futbol"></i> M. City Torque</span> <span class="prediction-tag">DRAW</span></div>
+      </div>
+      <div class="outcome-row">
+        <span class="outcome-label">Prediction</span>
+        <span class="outcome-value">DRAW</span>
+      </div>
+      <div class="human-factor" data-tip="Referee Derlis Benítez (PAR) — pressure variable. Torque in better form but away.">
+        <i class="fas fa-whistle"></i> <span class="tooltip-hover">referee wildcard</span> <i class="far fa-comment-dots" style="margin-left: auto;"></i>
+      </div>
+      <div class="odds-row"><span>1X2: 2.70 · 3.00 · 2.65</span> <span>U 2.5</span></div>
+    </div>
+
+    <!-- 5. St. Pauli vs Cologne -->
+    <div class="match-card">
+      <div class="card-header">
+        <span class="league"><i class="fas fa-flag"></i> Bundesliga</span>
+        <span class="confidence-badge"><i class="fas fa-shield-alt"></i> 79%</span>
+      </div>
+      <div class="teams">
+        <div class="team-row"><span class="team-name"><i class="fas fa-home"></i> St. Pauli</span> <span class="prediction-tag">LOSS</span></div>
+        <div class="team-row"><span class="team-name"><i class="fas fa-train"></i> 1. FC Köln</span> <span class="prediction-tag">WIN</span></div>
+      </div>
+      <div class="outcome-row">
+        <span class="outcome-label">Prediction</span>
+        <span class="outcome-value">Köln WIN</span>
+      </div>
+      <div class="human-factor" data-tip="Relegation six-pointer. St. Pauli dread, Köln psychological edge + 5W 2D in H2H.">
+        <i class="fas fa-skull"></i> <span class="tooltip-hover">fear of relegation</span> <i class="far fa-comment-dots" style="margin-left: auto;"></i>
+      </div>
+      <div class="odds-row"><span>1X2: 3.10 · 3.40 · 2.25</span> <span>O 2.5</span></div>
+    </div>
+
+    <!-- 6. Gimnasia Mendoza vs Gimnasia y Tiro -->
+    <div class="match-card">
+      <div class="card-header">
+        <span class="league"><i class="fas fa-trophy"></i> Copa Argentina</span>
+        <span class="confidence-badge"><i class="fas fa-shield-alt"></i> 71%</span>
+      </div>
+      <div class="teams">
+        <div class="team-row"><span class="team-name"><i class="fas fa-home"></i> Gimnasia (M)</span> <span class="prediction-tag">LOSS</span></div>
+        <div class="team-row"><span class="team-name"><i class="fas fa-mountain"></i> Gimnasia (S)</span> <span class="prediction-tag">WIN</span></div>
+      </div>
+      <div class="outcome-row">
+        <span class="outcome-label">Prediction</span>
+        <span class="outcome-value">Gimnasia (Salta) WIN</span>
+      </div>
+      <div class="human-factor" data-tip="Lower-league freedom vs. favorite burden. H2H 67% for Salta. Cup upset scenario.">
+        <i class="fas fa-dice"></i> <span class="tooltip-hover">nothing to lose</span> <i class="far fa-comment-dots" style="margin-left: auto;"></i>
+      </div>
+      <div class="odds-row"><span>1X2: 2.50 · 2.95 · 2.70</span> <span>O 2.5</span></div>
+    </div>
+
+    <!-- 7. Arges vs CFR Cluj -->
+    <div class="match-card">
+      <div class="card-header">
+        <span class="league"><i class="fas fa-flag"></i> Romania Cup</span>
+        <span class="confidence-badge"><i class="fas fa-shield-alt"></i> 90%</span>
+      </div>
+      <div class="teams">
+        <div class="team-row"><span class="team-name"><i class="fas fa-home"></i> Arges</span> <span class="prediction-tag">LOSS</span></div>
+        <div class="team-row"><span class="team-name"><i class="fas fa-crown"></i> CFR Cluj</span> <span class="prediction-tag">WIN</span></div>
+      </div>
+      <div class="outcome-row">
+        <span class="outcome-label">Prediction</span>
+        <span class="outcome-value">CFR Cluj WIN</span>
+      </div>
+      <div class="human-factor" data-tip="Superiority complex: Cluj 8W in last 10 H2H. Professional routine.">
+        <i class="fas fa-chess-queen"></i> <span class="tooltip-hover">mismatch</span> <i class="far fa-comment-dots" style="margin-left: auto;"></i>
+      </div>
+      <div class="odds-row"><span>1X2: 5.80 · 4.20 · 1.45</span> <span>U 2.5</span></div>
+    </div>
+
+    <!-- 8. Betis vs Braga -->
+    <div class="match-card">
+      <div class="card-header">
+        <span class="league"><i class="fas fa-star"></i> Europa League</span>
+        <span class="confidence-badge"><i class="fas fa-shield-alt"></i> 75%</span>
+      </div>
+      <div class="teams">
+        <div class="team-row"><span class="team-name"><i class="fas fa-home"></i> Real Betis</span> <span class="prediction-tag">HOME</span></div>
+        <div class="team-row"><span class="team-name"><i class="fas fa-futbol"></i> Braga</span> <span class="prediction-tag">AWAY</span></div>
+      </div>
+      <div class="outcome-row">
+        <span class="outcome-label">Prediction</span>
+        <span class="outcome-value">Betis WIN</span>
+      </div>
+      <div class="human-factor" data-tip="60k at La Cartuja. Betis caught between EL glory and top4 LaLiga. Pressure but home edge.">
+        <i class="fas fa-fire"></i> <span class="tooltip-hover">asset protection anxiety</span> <i class="far fa-comment-dots" style="margin-left: auto;"></i>
+      </div>
+      <div class="odds-row"><span>1X2: 1.95 · 3.40 · 3.70</span> <span>O 2.5</span></div>
+    </div>
+
+    <!-- 9. Liverpool vs PSG -->
+    <div class="match-card">
+      <div class="card-header">
+        <span class="league"><i class="fas fa-star"></i> Champions League</span>
+        <span class="confidence-badge"><i class="fas fa-shield-alt"></i> 82%</span>
+      </div>
+      <div class="teams">
+        <div class="team-row"><span class="team-name"><i class="fas fa-home"></i> Liverpool</span> <span class="prediction-tag">DRAW/WIN</span></div>
+        <div class="team-row"><span class="team-name"><i class="fas fa-crown"></i> PSG</span> <span class="prediction-tag">DRAW/WIN</span></div>
+      </div>
+      <div class="outcome-row">
+        <span class="outcome-label">Prediction</span>
+        <span class="outcome-value">PSG or DRAW</span>
+      </div>
+      <div class="human-factor" data-tip="Anfield effect vs PSG rest advantage (no weekend game). Human irrationality: belief vs. cushion.">
+        <i class="fas fa-ghost"></i> <span class="tooltip-hover">legendary comeback aura</span> <i class="far fa-comment-dots" style="margin-left: auto;"></i>
+      </div>
+      <div class="odds-row"><span>1X2: 2.40 · 3.60 · 2.70</span> <span>O 3.5</span></div>
+    </div>
+
+    <!-- 10. AEK Athens vs Rayo -->
+    <div class="match-card">
+      <div class="card-header">
+        <span class="league"><i class="fas fa-star"></i> Conference League</span>
+        <span class="confidence-badge"><i class="fas fa-shield-alt"></i> 73%</span>
+      </div>
+      <div class="teams">
+        <div class="team-row"><span class="team-name"><i class="fas fa-home"></i> AEK Athens</span> <span class="prediction-tag">WIN</span></div>
+        <div class="team-row"><span class="team-name"><i class="fas fa-futbol"></i> Rayo Vallecano</span> <span class="prediction-tag">LOSS</span></div>
+      </div>
+      <div class="outcome-row">
+        <span class="outcome-label">Prediction</span>
+        <span class="outcome-value">AEK WIN</span>
+      </div>
+      <div class="human-factor" data-tip="AEK home fortress. Rayo motivation in dead rubber is suspect.">
+        <i class="fas fa-home"></i> <span class="tooltip-hover">Greek passion</span> <i class="far fa-comment-dots" style="margin-left: auto;"></i>
+      </div>
+      <div class="odds-row"><span>1X2: 2.15 · 3.20 · 3.40</span> <span>U 2.5</span></div>
+    </div>
+
+    <!-- 11. Celta Vigo vs Freiburg -->
+    <div class="match-card">
+      <div class="card-header">
+        <span class="league"><i class="fas fa-star"></i> Europa League</span>
+        <span class="confidence-badge"><i class="fas fa-shield-alt"></i> 70%</span>
+      </div>
+      <div class="teams">
+        <div class="team-row"><span class="team-name"><i class="fas fa-home"></i> Celta Vigo</span> <span class="prediction-tag">DRAW/LOSS</span></div>
+        <div class="team-row"><span class="team-name"><i class="fas fa-futbol"></i> Freiburg</span> <span class="prediction-tag">DRAW/WIN</span></div>
+      </div>
+      <div class="outcome-row">
+        <span class="outcome-label">Prediction</span>
+        <span class="outcome-value">Freiburg or DRAW</span>
+      </div>
+      <div class="human-factor" data-tip="3-0 deficit. Celta will rest stars to protect league survival.">
+        <i class="fas fa-bed"></i> <span class="tooltip-hover">asset mgmt over miracle</span> <i class="far fa-comment-dots" style="margin-left: auto;"></i>
+      </div>
+      <div class="odds-row"><span>1X2: 2.60 · 3.30 · 2.55</span> <span>O 2.5</span></div>
+    </div>
+
+    <!-- 12. Nottingham Forest vs Porto -->
+    <div class="match-card">
+      <div class="card-header">
+        <span class="league"><i class="fas fa-star"></i> Europa League</span>
+        <span class="confidence-badge"><i class="fas fa-shield-alt"></i> 77%</span>
+      </div>
+      <div class="teams">
+        <div class="team-row"><span class="team-name"><i class="fas fa-home"></i> Nott'm Forest</span> <span class="prediction-tag">WIN</span></div>
+        <div class="team-row"><span class="team-name"><i class="fas fa-futbol"></i> FC Porto</span> <span class="prediction-tag">LOSS</span></div>
+      </div>
+      <div class="outcome-row">
+        <span class="outcome-label">Prediction</span>
+        <span class="outcome-value">Forest WIN</span>
+      </div>
+      <div class="human-factor" data-tip="Porto’s historical dread in England (1W 3D 20L). City Ground 12th man.">
+        <i class="fas fa-tree"></i> <span class="tooltip-hover">house of horrors</span> <i class="far fa-comment-dots" style="margin-left: auto;"></i>
+      </div>
+      <div class="odds-row"><span>1X2: 2.20 · 3.20 · 3.20</span> <span>U 2.5</span></div>
+    </div>
+
+    <!-- 13. AZ Alkmaar vs Shakhtar -->
+    <div class="match-card">
+      <div class="card-header">
+        <span class="league"><i class="fas fa-star"></i> Conference League</span>
+        <span class="confidence-badge"><i class="fas fa-shield-alt"></i> 84%</span>
+      </div>
+      <div class="teams">
+        <div class="team-row"><span class="team-name"><i class="fas fa-home"></i> AZ Alkmaar</span> <span class="prediction-tag">LOSS</span></div>
+        <div class="team-row"><span class="team-name"><i class="fas fa-futbol"></i> Shakhtar</span> <span class="prediction-tag">WIN</span></div>
+      </div>
+      <div class="outcome-row">
+        <span class="outcome-label">Prediction</span>
+        <span class="outcome-value">Shakhtar WIN</span>
+      </div>
+      <div class="human-factor" data-tip="AZ rests Clasie for cup final — boardroom concession. 3-0 down.">
+        <i class="fas fa-flag-checkered"></i> <span class="tooltip-hover">white flag raised</span> <i class="far fa-comment-dots" style="margin-left: auto;"></i>
+      </div>
+      <div class="odds-row"><span>1X2: 2.90 · 3.40 · 2.25</span> <span>O 2.5</span></div>
+    </div>
+
+    <!-- 14. Fiorentina vs Crystal Palace -->
+    <div class="match-card">
+      <div class="card-header">
+        <span class="league"><i class="fas fa-star"></i> Conference League</span>
+        <span class="confidence-badge"><i class="fas fa-shield-alt"></i> 78%</span>
+      </div>
+      <div class="teams">
+        <div class="team-row"><span class="team-name"><i class="fas fa-home"></i> Fiorentina</span> <span class="prediction-tag">LOSS/DRAW</span></div>
+        <div class="team-row"><span class="team-name"><i class="fas fa-futbol"></i> Crystal Palace</span> <span class="prediction-tag">WIN/DRAW</span></div>
+      </div>
+      <div class="outcome-row">
+        <span class="outcome-label">Prediction</span>
+        <span class="outcome-value">Palace or DRAW</span>
+      </div>
+      <div class="human-factor" data-tip="Kean (shin) won't be risked. 3-0 deficit + asset protection.">
+        <i class="fas fa-shield-virus"></i> <span class="tooltip-hover">protect investment</span> <i class="far fa-comment-dots" style="margin-left: auto;"></i>
+      </div>
+      <div class="odds-row"><span>1X2: 2.15 · 3.40 · 3.20</span> <span>U 2.5</span></div>
+    </div>
+
+    <!-- 15. Strasbourg vs Mainz -->
+    <div class="match-card">
+      <div class="card-header">
+        <span class="league"><i class="fas fa-star"></i> Conference League</span>
+        <span class="confidence-badge"><i class="fas fa-shield-alt"></i> 71%</span>
+      </div>
+      <div class="teams">
+        <div class="team-row"><span class="team-name"><i class="fas fa-home"></i> Strasbourg</span> <span class="prediction-tag">WIN</span></div>
+        <div class="team-row"><span class="team-name"><i class="fas fa-futbol"></i> Mainz</span> <span class="prediction-tag">LOSS</span></div>
+      </div>
+      <div class="outcome-row">
+        <span class="outcome-label">Prediction</span>
+        <span class="outcome-value">Strasbourg WIN</span>
+      </div>
+      <div class="human-factor" data-tip="Pride & home unbeaten run. 2-0 down but playing for honor.">
+        <i class="fas fa-heart"></i> <span class="tooltip-hover">playing for pride</span> <i class="far fa-comment-dots" style="margin-left: auto;"></i>
+      </div>
+      <div class="odds-row"><span>1X2: 2.05 · 3.40 · 3.40</span> <span>O 2.5</span></div>
+    </div>
+  </div>
+
+  <!-- footer note — exactly as vercel style -->
+  <div class="footer-note">
+    <i class="far fa-clock"></i> data updated: 11.04.2026 · 15:30 UTC · AI model v2.6.1 · <i class="fas fa-dice-d6"></i> irrational overlay active <br>
+    <span style="opacity: 0.6;">aibetting11042026.vercel.app · predictions include human factor: fatigue, pressure, rest, referee, and asset management.</span>
+  </div>
+</div>
+
+<!-- subtle tooltip support (already in CSS) -->
+</body>
+</html>
